@@ -35,3 +35,5 @@ gem 'charlock_holmes'
 ```
 
 That's it!
+
+Credits to Steeve Tooke and Matt Brown, see [here](http://genius.it/5099323/tooky.co.uk/using-charklock_holmes-on-heroku?).
