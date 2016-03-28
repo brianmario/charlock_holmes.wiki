@@ -11,8 +11,8 @@ https://github.com/heroku/heroku-buildpack-ruby
 [heroku-buildpack-apt](https://github.com/ddollar/heroku-buildpack-apt) allows you to create a `Aptfile` which will install these packages using apt-get:
 
 ```
-http://mirrors.kernel.org/ubuntu/pool/main/i/icu/libicu48_4.8.1.1-3ubuntu0.5_amd64.deb
-http://mirrors.kernel.org/ubuntu/pool/main/i/icu/libicu-dev_4.8.1.1-3ubuntu0.5_amd64.deb
+http://mirrors.kernel.org/ubuntu/pool/main/i/icu/libicu48_4.8.1.1-3ubuntu0.6_amd64.deb
+http://mirrors.kernel.org/ubuntu/pool/main/i/icu/libicu-dev_4.8.1.1-3ubuntu0.6_amd64.deb
 ```
 
 [heroku-bundle-config](https://github.com/timolehto/heroku-bundle-config) allows you to overwrite the bundler config using `.heroku-bundle/config`, which we will use to instruct charlock holmes the location of libicu-dev:
