@@ -1,34 +1,32 @@
-These instructions assumes that you are using Celadon Cedar-14 Stack, see [here](https://devcenter.heroku.com/articles/cedar-14-migration) for instructions how to upgrade if you aren't already using it.
+These instructions assume that you are using Celadon Cedar-14 Stack, see [here](https://devcenter.heroku.com/articles/cedar-14-migration) for instructions how to upgrade if you aren't already using it.
 
-You need to use [heroku-buildpack-multi](https://github.com/ddollar/heroku-buildpack-multi) and combine 3 buildpacks using `.buildpacks`:
+You can use Heroku's [built-in support for multiple buildpacks](https://devcenter.heroku.com/articles/using-multiple-buildpacks-for-an-app) to install and use charlock_holmes.
 
+Assuming you're starting with the default ruby buildpack, you need to add the apt buildpack to top of the stack:
 ```
-https://github.com/ddollar/heroku-buildpack-apt
-https://github.com/timolehto/heroku-bundle-config
-https://github.com/heroku/heroku-buildpack-ruby
-```
-
-[heroku-buildpack-apt](https://github.com/ddollar/heroku-buildpack-apt) allows you to create a `Aptfile` which will install these packages using apt-get:
-
-```
-http://mirrors.kernel.org/ubuntu/pool/main/i/icu/libicu48_4.8.1.1-3ubuntu0.6_amd64.deb
-http://mirrors.kernel.org/ubuntu/pool/main/i/icu/libicu-dev_4.8.1.1-3ubuntu0.6_amd64.deb
+$ heroku buildpacks:add --index 1 https://github.com/heroku/heroku-buildpack-apt
 ```
 
-[heroku-bundle-config](https://github.com/timolehto/heroku-bundle-config) allows you to overwrite the bundler config using `.heroku-bundle/config`, which we will use to instruct charlock holmes the location of libicu-dev:
-
-``` yaml
----
-BUNDLE_FROZEN: '1'
-BUNDLE_PATH: vendor/bundle
-BUNDLE_BIN: vendor/bundle/bin
-BUNDLE_JOBS: 4
-BUNDLE_WITHOUT: development:test
-BUNDLE_DISABLE_SHARED_GEMS: '1'
-BUNDLE_BUILD__CHARLOCK_HOLMES: --with-icu-lib=/app/.apt/usr/lib/x86_64-linux-gnu --with-icu-include=/app/.apt/usr/include/x86_64-linux-gnu
+After adding the buildpack, your stack should look like this:
+```
+$ heroku buildpacks
+=== your-heroku-app Buildpack URLs
+1. https://github.com/heroku/heroku-buildpack-apt
+2. heroku/ruby
+$
 ```
 
-Using that combination, you can just use the official gem version on `Gemfile`:
+[heroku-buildpack-apt](https://github.com/heroku/heroku-buildpack-apt) allows you to create an `Aptfile` which lists packages to install before installing and building gems. The `Aptfile` should contain the following:
+
+```
+libicu-dev
+```
+
+The `libicu-dev` package will install both the libicu binaries and header files needed to build charlock_holmes.
+
+There's no need to set any bundler configuration parameters, because the apt buildpack configures the system paths to include the locations of the binaries and include files added via apt.
+
+Using that combination, you can just use the official gem version in your `Gemfile`:
 
 ``` ruby
 gem 'charlock_holmes'
@@ -36,4 +34,4 @@ gem 'charlock_holmes'
 
 That's it!
 
-Credits to Steeve Tooke and Matt Brown, see [here](http://genius.it/5099323/tooky.co.uk/using-charklock_holmes-on-heroku?).
+Credits to Steve Tooke and Mat Brown, see [here](http://genius.it/5099323/tooky.co.uk/using-charklock_holmes-on-heroku?).
