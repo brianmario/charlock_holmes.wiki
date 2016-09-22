@@ -19,6 +19,7 @@ $
 [heroku-buildpack-apt](https://github.com/heroku/heroku-buildpack-apt) allows you to create an `Aptfile` which lists packages to install before installing and building gems. The `Aptfile` should contain the following:
 
 ```
+libicu52
 libicu-dev
 ```
 
