@@ -23,7 +23,7 @@ libicu60
 libicu-dev
 ```
 
-In heroku-18, `libicu60` package is already installed but you'll get an error because it's not compiled with -fPIC. Thus the need to reinstall. The `libicu-dev` package will install both the libicu binaries and header files needed to build charlock_holmes.
+In heroku-18, `libicu60` package is already installed but you'll get an error because it's not compiled with `-fPIC`. Thus the need to reinstall. The `libicu-dev` package will install both the libicu binaries and header files needed to build charlock_holmes.
 
 There's no need to set any bundler configuration parameters, because the apt buildpack configures the system paths to include the locations of the binaries and include files added via apt.
 
