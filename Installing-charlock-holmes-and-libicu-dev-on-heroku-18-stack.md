@@ -19,8 +19,8 @@ $
 [heroku-buildpack-apt](https://github.com/heroku/heroku-buildpack-apt) allows you to create an `Aptfile` which lists packages to install before installing and building gems. The `Aptfile` should contain the following:
 
 ```
-libicu60
-libicu-dev
+http://launchpadlibrarian.net/469319161/libicu48_4.8.1.1-3ubuntu0.10_amd64.deb
+http://launchpadlibrarian.net/469319162/libicu-dev_4.8.1.1-3ubuntu0.10_amd64.deb
 ```
 
 In heroku-18, `libicu60` package is already installed but you'll get an error because it's not compiled with `-fPIC`. Thus the need to reinstall. The `libicu-dev` package will install both the libicu binaries and header files needed to build charlock_holmes.
